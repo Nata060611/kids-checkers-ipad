@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Детские шашки</title>
+
+  <!-- iPad/iPhone полноэкранный режим -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Шашки">
+
+  <!-- PWA-манифест -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-512.png">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Детские шашки</h1>
+    <div id="streak" title="Серия дней">🔥 0</div>
+  </header>
+
+  <main>
+    <section class="sidebar">
+      <h2>Уроки</h2>
+      <ol id="lessonList"></ol>
+      <div class="legend">
+        <span class="badge done">✓</span> пройдено
+        <span class="badge todo">•</span> в процессе
+      </div>
+      <button id="resetProgress" class="danger">Сбросить прогресс</button>
+    </section>
+
+    <section class="stage">
+      <div class="lessonHeader">
+        <h2 id="lessonTitle">Выберите урок</h2>
+        <div class="stars" id="stars">★ 0</div>
+      </div>
+
+      <div id="stepContainer" class="card">
+        <p>Нажмите на урок слева, чтобы начать.</p>
+      </div>
+
+      <div class="boardWrap">
+        <div id="board" class="board" aria-label="шашечная доска"></div>
+        <div class="controls">
+          <button id="prevStep" disabled>← Назад</button>
+          <button id="nextStep" disabled>Вперёд →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="progressPane">
+      <h2>Прогресс</h2>
+      <div id="progressStats" class="card small"></div>
+      <div id="repeatHint" class="muted">Повторение появится автоматически 📅</div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Метод: короткие шаги + повторение. Версия 0.1</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>
